@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6C63FF">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <title>群论学习</title>
+    <link rel="stylesheet" href="lib/katex.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="lib/material-icons.css">
+</head>
+<body>
+    <div id="app">
+        <!-- 侧边导航 -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="logo-icon">G</span>
+                    <span class="logo-text">群论学习</span>
+                </div>
+            </div>
+            <div class="sidebar-content" id="nav-list"></div>
+        </nav>
+
+        <!-- 主内容区 -->
+        <main id="main-content" class="main-content">
+            <div class="top-bar">
+                <button id="menu-btn" class="icon-btn" onclick="toggleSidebar()">
+                    <span class="material-icons">menu</span>
+                </button>
+                <h2 id="current-title">群论学习</h2>
+                <button id="search-btn" class="icon-btn" onclick="toggleSearch()">
+                    <span class="material-icons">search</span>
+                </button>
+            </div>
+            <div id="search-panel" class="search-panel hidden">
+                <input type="text" id="search-input" placeholder="搜索内容..." oninput="handleSearch(this.value)">
+                <div id="search-results" class="search-results"></div>
+            </div>
+            <div id="content-area" class="content-area"></div>
+        </main>
+
+        <!-- 遮罩 -->
+        <div id="overlay" class="overlay" onclick="toggleSidebar()"></div>
+    </div>
+
+    <script src="lib/katex.min.js"></script>
+    <script src="lib/auto-render.min.js"></script>
+    <script src="content.js"></script>
+    <script src="app.js"></script>
+    <script>
+        if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js');
+        }
+    </script>
+</body>
+</html>
